@@ -60,13 +60,11 @@ QtObject {
             });
             _setBookmark(_findBookmarkIndex(id), id, name, host, port, type, selector);
         } else {
-            var rid = false;
             _db.transaction(function (tx) {
                 var r = tx.executeSql("insert into bookmarks (name, host, port, type, selector) values (?, ?, ?, ?, ?)",
                                       [ name, host, port, type, selector ]);
-                rid = r.insertId;
+                _setBookmark(false, Number(r.insertId), name, host, port, type, selector);
             });
-            _setBookmark(false, id, name, host, port, type, selector);
         }
     }
 
